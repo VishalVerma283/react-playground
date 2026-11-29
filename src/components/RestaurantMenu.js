@@ -11,6 +11,7 @@ const RestaurantMenu =  () => {
 
     const [showIndex, setShowIndex] = useState(0)
 
+
     if (resInfo === null) return <Shimmer/>
     
     const {name, cuisines, costForTwo} = 

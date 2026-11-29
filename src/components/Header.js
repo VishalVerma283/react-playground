@@ -1,7 +1,8 @@
 import {LOGO_IMG_URL} from "../utils/constants";
-import { useState} from "react";
+import { useState, useContext} from "react";
 import { Link, NavLink } from "react-router";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 // Header
 const Header = () => {
@@ -13,6 +14,10 @@ const Header = () => {
     }
 
     const onlineStatus = useOnlineStatus();
+
+    const {loggedInUser} = useContext(UserContext);
+    
+    console.log(loggedInUser)
 
     return (
         <header className="header">
@@ -40,9 +45,11 @@ const Header = () => {
                         <li>
                             <Link to="/cart">Cart</Link>
                         </li>
+                        <li>
+                            {loggedInUser}
+                        </li>
                     </ul>
                 </nav>
-
                 <div className="statusDot" title={onlineStatus ? "Online" : "Offline"}>
                     {onlineStatus ? <div className="greenDot dot"></div> : <div className="redDot dot"></div>}
                 </div>

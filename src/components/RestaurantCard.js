@@ -1,8 +1,9 @@
-
+import { useContext } from "react";
 import { CND_URL } from "../utils/constants";
+import UserContext from "../utils/UserContext";
 
 const RestaurantCard = ({ resData }) => {
-
+    const {loggedInUser} = useContext(UserContext);
     const {
         name,
         cloudinaryImageId,
@@ -52,7 +53,7 @@ const RestaurantCard = ({ resData }) => {
                         <span className="text-[#FF5200] text-lg">◷</span>
                         {sla.deliveryTime} mins
                     </div>
-
+         
                 </div>
 
                 {/* Price */}

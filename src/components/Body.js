@@ -1,8 +1,9 @@
 
 import RestaurantCard, {withVegLabel} from "./RestaurantCard";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router";
+import UserContext from "../utils/UserContext";
 
 const Body = () => {
     const [listOfRestaurants, setListOfRestaurants] = useState([]);
@@ -52,10 +53,14 @@ const Body = () => {
         setFilteredRestaurant(filtered);
     };
 
+    const {loggedInUser, setUserName} = useContext(UserContext); 
+
+
     // Loading
     if (listOfRestaurants.length === 0) {
         return <Shimmer />;
     }
+
 
     return (
         <div className="max-w-[1200px] mx-auto px-4 py-10">
@@ -92,6 +97,11 @@ const Body = () => {
                 >
                     ⭐ Top Rated Restaurant
                 </button>
+
+                <div className="bg-white">
+                    <input className="py-2 px-3 outline-orange-200" type="text" value={loggedInUser} 
+                    onChange={(e) => setUserName(e.target.value)}/>
+                </div>
             </div>
 
             {/* Restaurant Cards */}

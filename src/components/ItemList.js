@@ -1,6 +1,7 @@
 import { CND_URL } from "../utils/constants";
 
 const ItemList = ({items}) => {
+
     // console.log(items)
     return(
         <div className="divide-y divide-gray-200 p-2 px-4">
