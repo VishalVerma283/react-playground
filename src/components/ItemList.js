@@ -1,6 +1,15 @@
+import { useDispatch } from "react-redux";
 import { CND_URL } from "../utils/constants";
+import { addItem } from "../utils/cartSlice";
 
 const ItemList = ({items}) => {
+
+    const dispatch = useDispatch();
+
+    const handleAddItem = (item) =>{
+        // Dispatch an action
+        dispatch(addItem(item));
+    }
 
     // console.log(items)
     return(
@@ -34,9 +43,8 @@ const ItemList = ({items}) => {
                             alt={item.card.info.name}
                             className="w-25 h-20 object-cover rounded-xl"
                         />
-                        <button
-                            className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 py-1.5 bg-white text-green-600 text-sm font-bold rounded-lg shadow-md border border-gray-200 hover:bg-green-50 cursor-pointer"
-                        >
+                        <button className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 py-1.5 bg-white text-green-600 text-sm font-bold rounded-lg shadow-md border border-gray-200 hover:bg-green-50 cursor-pointer" 
+                        onClick={() => handleAddItem(item)}>
                             ADD +
                         </button>
 

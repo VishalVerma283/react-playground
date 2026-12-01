@@ -54,4 +54,12 @@
 
 # Chunking
     
-    - Chunking (Code Splitting, Dynamic Bundling, On demand loading, Laze Loading)
+    - Chunking (Code Splitting, Dynamic Bundling, On demand loading, Lazy Loading)
+
+# Redux Toolkit
+    - Install @reduxjs/toolkit and react-redux 
+    - Build store
+    - Connect store to app
+    - Slice (cart slice)
+    - Dispatch(action)
+    - Selector
